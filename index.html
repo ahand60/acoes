@@ -5,27 +5,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Coordenadoria de Ações Internacionais do IFSP Campus Guarulhos: atividades, parcerias, documentos e guia de permanência para estudantes estrangeiros e PEC-G.">
 <title>Relações Internacionais - IFSP Guarulhos</title>
+<link rel="icon" href="img/LogoIF.png">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/campi e caras.css">
 <link rel="stylesheet" href="css/integrantes.css">
 <link rel="stylesheet" href="css/componentes.css">
+<link rel="stylesheet" href="css/estrangeiros.css">
 
 <!-- 
 <script src="js/comissao.js" defer></script>
   -->
 <script src="js/modal-comissao.js" defer></script>
+<script src="js/site-nav.js" defer></script>
 </head>
 
 <body>
+
+<a href="#conteudo-principal" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
 
 {% include campi-banner.html %}
 
 <div class="ri-container">
 
-  {% include cabecalho.html %}
+  {% include cabecalho-site.html %}
   {% include cards-topo.html %}
   {% include banner-missao.html %}
+  {% include pecg-destaque.html %}
   {% include atividades.html %}
   {% include parcerias.html %}
   {% include eventos.html %}
