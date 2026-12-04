@@ -4,7 +4,7 @@
   <div class="ri-docs">
     {% for d in site.data.editais %}
     <div class="ri-doc-item">{{ d.icone }}
-      {% if d.link %}<a href="{{ d.link }}" target="_blank" rel="noopener">{{ d.titulo }}</a>{% else %}{{ d.titulo }}{% endif %}
+      {% if d.link %}<a href="{{ d.link | relative_url }}" target="_blank" rel="noopener">{{ d.titulo }}</a>{% else %}{{ d.titulo }}{% endif %}
     </div>
     {% endfor %}
   </div>
