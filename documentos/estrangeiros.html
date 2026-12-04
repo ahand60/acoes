@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Guia de acolhimento, locais de permanência, sistemas do IFSP, transporte com Google Maps, jornada documental e relatos de estudantes estrangeiros (PEC-G) no IFSP Campus Guarulhos.">
+  <title>Estudantes Estrangeiros e PEC-G — IFSP Campus Guarulhos</title>
+  <link rel="icon" href="../img/LogoIF.png">
+
+  <!-- CSS original do site do professor + estilos deste módulo -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/campi e caras.css">
+  <link rel="stylesheet" href="../css/integrantes.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/estrangeiros.css">
+
+  <!-- Biblioteca leve e gratuita Leaflet.js + camada vetorial OpenFreeMap (sem chave de API e sem bloqueio de Referer) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js" defer></script>
+
+  <script src="../js/site-nav.js" defer></script>
+  <script src="../js/i18n-estrangeiros.js" defer></script>
+</head>
+
+<body>
+  <!-- Atalho de teclado para pular direto ao conteúdo principal -->
+  <a href="#conteudo-principal" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
+
+  <header>
+    <!-- Banner visual dos campi (mesmo modelo do repositório original ahand60/acoes) -->
+    <div class="ifsp-campi-banner">
+      <div class="ifsp-campi-esquerda">
+        <div class="ifsp-campus-foto ifsp-campus-guarulhos">
+          <img
+            src="https://www.guarulhosonline.com.br/wp-content/uploads/2023/08/Instituto-Federal-de-Sao-Paulo-campus-Guarulhos-1024x682.jpg"
+            alt="IFSP Campus Guarulhos"
+            loading="lazy"
+          >
+          <span class="campus-nome">Campus Guarulhos</span>
+        </div>
+      </div>
+
+      <a class="ifsp-logo-central" href="../index.html">
+        <img src="../img/LogoIF.png" alt="Voltar ao início — Instituto Federal de São Paulo">
+      </a>
+
+      <div class="ifsp-campi-direita">
+        <div class="ifsp-campus-foto ifsp-campus-direito">
+          <img
+            src="https://set.org.br/wp-content/uploads/2020/02/ifsp.jpg"
+            alt="IFSP Campus São Paulo"
+            loading="lazy"
+          >
+        </div>
+        <div class="ifsp-campus-foto ifsp-campus-direito">
+          <img
+            src="https://imagesapt.apontador-assets.com/fit-in/640x480/8ff7657c2b4e453180d8535cf2d4bf65/ifsp.jpg"
+            alt="Campus do Instituto Federal de São Paulo"
+            loading="lazy"
+          >
+        </div>
+        <div class="ifsp-campus-foto ifsp-campus-direito">
+          <img
+            src="https://www.guarulhosonline.com.br/wp-content/uploads/2023/05/ifsp-campus-guarulhos.jpg"
+            alt="Instituto Federal de São Paulo"
+            loading="lazy"
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="ri-container ri-container--header">
+      <!-- Menu principal do site (em telas menores vira um botão Menu com popover) -->
+      <div class="site-header">
+        <div class="header-inner">
+          <a class="site-logo" href="../index.html">
+            <span class="site-logo-marca">IFSP-GRU</span>
+            <span data-i18n="nav_brand">Ações Internacionais</span>
+          </a>
+
+          <nav class="site-nav" aria-label="Principal">
+            <button
+              class="menu-button"
+              type="button"
+              popovertarget="site-menu"
+              popovertargetaction="toggle"
+              aria-controls="site-menu"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <span data-i18n="nav_menu">Menu</span>
+            </button>
+
+            <ul id="site-menu" class="site-menu" popover="auto">
+              <li><a href="../index.html" data-i18n="nav_home">Início</a></li>
+              <li><a href="../index.html#atividades" data-i18n="nav_activities">Atividades</a></li>
+              <li><a href="../index.html#parcerias" data-i18n="nav_partnerships">Parcerias</a></li>
+              <li><a href="../index.html#eventos" data-i18n="nav_events">Eventos</a></li>
+              <li><a href="../index.html#documentos" data-i18n="nav_docs">Documentos</a></li>
+              <li><a href="../index.html#depoimentos" data-i18n="nav_testimonials">Depoimentos</a></li>
+              <li class="nav-dropdown nav-item-destaque">
+                <button
+                  class="dropdown-trigger"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="estrangeiros-menu"
+                  popovertarget="estrangeiros-menu"
+                  data-current-group="true"
+                >
+                  <span data-i18n="nav_foreign">Estudantes Estrangeiros</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+                <ul id="estrangeiros-menu" class="dropdown-list">
+                  <li><a href="estrangeiros.html" aria-current="page" data-i18n="nav_sub_guide">Guia de Permanência (PEC-G)</a></li>
+                  <li><a href="#sistemas-ifsp" data-i18n="nav_sub_systems">Sistemas do Aluno IFSP</a></li>
+                  <li><a href="#documentos-oficiais" data-i18n="nav_sub_docs">Documentação Oficial IFSP</a></li>
+                  <li><a href="#relatos" data-i18n="nav_sub_story">Relato do Vanesio (Guiné-Bissau)</a></li>
+                  <li><a href="#moradia" data-i18n="nav_sub_housing">Locais de Permanência e Moradia</a></li>
+                  <li><a href="#campus-transporte" data-i18n="nav_sub_transport">Google Maps, Ônibus e Cartões</a></li>
+                  <li><a href="#documentos" data-i18n="nav_sub_checklist">Jornada Documental Passo a Passo</a></li>
+                  <li><a href="#faq-contatos" data-i18n="nav_sub_faq">Dúvidas e Contatos IFSP</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Cabeçalho azul padrão do site de Relações Internacionais -->
+      <div class="ri-header">
+        <h1 id="conteudo-principal" tabindex="-1" data-i18n="hero_title">Estudantes Estrangeiros &amp; PEC-G</h1>
+        <p class="subtitle" data-i18n="hero_subtitle">Locais de Permanência, Moradia, Acolhimento e Relatos — IFSP Campus Guarulhos</p>
+        <span class="badge" data-i18n="hero_badge">Protótipo Conceitual · Portal IFSP Guarulhos (2026)</span>
+
+        <img class="banner-logo" src="../img/LogoIFGru4.png" alt="Instituto Federal — Campus Guarulhos">
+      </div>
+    </div>
+  </header>
+
+  <main class="ri-container ri-container--main">
+    <!-- Barra fixa no topo para pular entre seções e trocar o idioma da página -->
+    <div class="ri-section-nav">
+      <nav class="ri-section-links" aria-label="Seções do guia de permanência">
+        <a href="#visao-geral" data-i18n="sec_1">1. O PEC-G no IFSP</a>
+        <a href="#sistemas-ifsp" data-i18n="sec_sys">Sistemas IFSP</a>
+        <a href="#documentos-oficiais" class="ri-nav-doc-pin" data-i18n="sec_docs">Docs Oficiais IFSP</a>
+        <a href="#relatos" data-i18n="sec_2">2. Relato do Vanesio</a>
+        <a href="#moradia" data-i18n="sec_3">3. Moradia e Custo de Vida</a>
+        <a href="#campus-transporte" data-i18n="sec_4">4. Mapas e Transporte</a>
+        <a href="#documentos" data-i18n="sec_5">5. Jornada Documental</a>
+        <a href="#faq-contatos" data-i18n="sec_6">6. Dúvidas e Contatos</a>
+      </nav>
+
+      <div class="lang-switcher" role="group" aria-label="Selecionar idioma da página">
+        <span class="lang-switcher-label" data-i18n="lang_label">Idioma:</span>
+        <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true">PT<span class="visually-hidden"> (Português)</span></button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN<span class="visually-hidden"> (English)</span></button>
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES<span class="visually-hidden"> (Español)</span></button>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR<span class="visually-hidden"> (Français)</span></button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         1. VISÃO GERAL & CONTEXTO PEC-G NO IFSP GUARULHOS
+    ========================================================= -->
+    <section class="ri-card-full ri-prose" id="visao-geral" aria-labelledby="titulo-visao-geral">
+      <h2 id="titulo-visao-geral">
+        <svg class="ri-svg ri-svg--titulo" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+        <span data-i18n="s1_title">1. Acolhimento e Programa PEC-G no IFSP Campus Guarulhos</span>
+      </h2>
+      <p data-i18n="s1_p1">
+        O Programa de Estudantes-Convênio de Graduação (PEC-G), criado em 1964 e regido pelo Decreto Presidencial nº 7.948/2013, é administrado pelo Ministério das Relações Exteriores (DCE/MRE) e pelo Ministério da Educação (SESu/MEC) em parceria com instituições públicas brasileiras. Ele garante vaga gratuita em cursos de graduação e assistência pelo Sistema Único de Saúde (SUS) a estudantes de países em desenvolvimento com acordo de cooperação com o Brasil.
+      </p>
+      <p data-i18n="s1_p2">
+        No IFSP Campus Guarulhos, o recebimento de estudantes pelo PEC-G começou em 2023/2024 e já conecta diferentes países e culturas no campus. Este módulo funciona como uma seção prática dentro do portal de Relações Internacionais para transformar documentos extensos em um guia vivo de permanência — mostrando onde morar, como circular, quais documentos priorizar e o que aprendemos com quem já viveu essa chegada.
+      </p>
+
+      <div class="ri-grid ri-grid--compacto-topo">
+        <div class="ri-card">
+          <div class="icon" aria-hidden="true">
+            <svg class="ri-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+          </div>
+          <h3 data-i18n="s1_c1_title">Estudantes PEC-G no Campus</h3>
+          <ul>
+            <li><strong>Sicer Manuel Maquengo Vaz Bandeira</strong> — São Tomé e Príncipe (Eng. Controle e Automação, 2024)</li>
+            <li><strong>Francisco Adão Segunda</strong> — Angola (Análise e Desenv. de Sistemas, 2025/2026)</li>
+            <li><strong>Vanesio Nicandro Té</strong> — Guiné-Bissau (Eng. de Computação, 2026)</li>
+            <li><strong>Laumene Elizabeth da Fonseca</strong> — Angola (Eng. de Computação, 2026)</li>
+            <li><strong>Kennedy Kangethe Nganga</strong> — Quênia (Análise e Desenv. de Sistemas, 2026)</li>
+          </ul>
+        </div>
+
+        <div class="ri-card contato">
+          <div class="icon" aria-hidden="true">
+            <svg class="ri-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /><path d="M16 13H8" /><path d="M16 17H8" /><path d="M10 9H8" />
+            </svg>
+          </div>
+          <h3 data-i18n="s1_c2_title">Diretrizes do IFSP (2026)</h3>
+          <ul>
+            <li><strong data-i18n="s1_c2_li1_lbl">Portaria nº 6.049/IFSP:</strong> <span data-i18n="s1_c2_li1_txt">Política de Internacionalização alinhada aos ODS da ONU e ao acolhimento de pessoas em situação de vulnerabilidade ou deslocamento forçado.</span></li>
+            <li><strong data-i18n="s1_c2_li2_lbl">Portaria nº 6.050/IFSP:</strong> <span data-i18n="s1_c2_li2_txt">Política Linguística Institucional e Comissão de Políticas Linguísticas (CPL), com foco na inclusão de migrantes e refugiados.</span></li>
+            <li><strong data-i18n="s1_c2_li3_lbl">Portaria nº 6.051/IFSP:</strong> <span data-i18n="s1_c2_li3_txt">Regulamento dos Centros de Línguas (CeLin), vinculados oficialmente à CRI/PRX/Reitoria.</span></li>
+          </ul>
+        </div>
+
+        <div class="ri-card">
+          <div class="icon" aria-hidden="true">
+            <svg class="ri-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+            </svg>
+          </div>
+          <h3 data-i18n="s1_c3_title">Objetivo deste Protótipo</h3>
+          <p data-i18n="s1_c3_p">
+            Reunir em um único lugar do portal do IFSP Campus Guarulhos a visão humana (relatos reais de permanência), a orientação prática sobre a cidade e o campus e a documentação oficial do IFSP e do PEC-G nacional.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACESSO FÁCIL AOS SISTEMAS IMPORTANTES DO ALUNO PEC-G
+         Links diretos para SUAP, IFSP Guarulhos, Moodle, Wi-Fi e Biblioteca
+    ========================================================= -->
+    <section class="ri-card-full ri-prose" id="sistemas-ifsp" aria-labelledby="titulo-sistemas">
+      <h2 id="titulo-sistemas">
+        <svg class="ri-svg ri-svg--titulo" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8" /><path d="M12 17v4" />
+        </svg>
+        <span data-i18n="sys_title">Acesso Fácil — Sistemas Importantes para o Aluno PEC-G</span>
+      </h2>
+      <p data-i18n="sys_intro">
+        Atalhos diretos para os portais acadêmicos, salas virtuais, configuração de Wi-Fi no campus e plataformas de livros utilizadas no IFSP Campus Guarulhos.
+      </p>
+
+      <div class="ri-sistemas-grid">
+        <div class="ri-sistema-card">
+          <div>
+            <div class="ri-sistema-topo">
+              <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" />
+              </svg>
+              <h3 data-i18n="sys_suap_t">SUAP</h3>
+            </div>
+            <p data-i18n="sys_suap_p">Notas, frequência, atestados de matrícula e acesso aos Links Úteis do IFSP.</p>
+          </div>
+          <div class="ri-sistema-acoes">
+            <a class="ri-button" href="https://suap.ifsp.edu.br/accounts/login/" target="_blank" rel="noopener" data-i18n="sys_suap_btn">Acessar SUAP</a>
+          </div>
+        </div>
+
+        <div class="ri-sistema-card">
+          <div>
+            <div class="ri-sistema-topo">
+              <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18" /><path d="M5 21V7l7-4 7 4v14" /><path d="M9 21v-4h6v4" />
+              </svg>
+              <h3 data-i18n="sys_gru_t">IFSP Campus Guarulhos</h3>
+            </div>
+            <p data-i18n="sys_gru_p">Portal oficial do campus com notícias, calendário acadêmico, setores e comunicados.</p>
+          </div>
+          <div class="ri-sistema-acoes">
+            <a class="ri-button" href="https://gru.ifsp.edu.br/" target="_blank" rel="noopener" data-i18n="sys_gru_btn">Abrir Portal GRU</a>
+          </div>
+        </div>
+
+        <div class="ri-sistema-card">
+          <div>
+            <div class="ri-sistema-topo">
+              <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              <h3 data-i18n="sys_moodle_t">Moodle (Ambiente Virtual)</h3>
+            </div>
+            <p data-i18n="sys_moodle_p">Materiais das disciplinas, entrega de tarefas e avisos dos professores de Guarulhos.</p>
+          </div>
+          <div class="ri-sistema-acoes">
+            <a class="ri-button" href="https://moodle.gru.ifsp.edu.br/login/index.php" target="_blank" rel="noopener" data-i18n="sys_moodle_btn">Acessar Moodle GRU</a>
+          </div>
+        </div>
+
+        <div class="ri-sistema-card">
+          <div>
+            <div class="ri-sistema-topo">
+              <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0" /><path d="M1.42 9a16 16 0 0 1 21.16 0" /><path d="M8.53 16.11a6 6 0 0 1 6.95 0" /><line x1="12" y1="20" x2="12.01" y2="20" />
+              </svg>
+              <h3 data-i18n="sys_wifi_t">Wi-Fi do Campus (eduroam)</h3>
+            </div>
+            <p data-i18n="sys_wifi_p">Manual oficial para conectar celular e notebook usando seu prontuário (@aluno.ifsp.edu.br) e senha do SUAP.</p>
+          </div>
+          <div class="ri-sistema-acoes">
+            <a class="ri-button" href="https://manuais.ifsp.edu.br/books/sistemas-utilizados-em-gru/page/acesso-%C3%A0-rede-sem-fio---eduroam" target="_blank" rel="noopener" data-i18n="sys_wifi_btn">Tutorial Wi-Fi eduroam</a>
+          </div>
+        </div>
+
+        <div class="ri-sistema-card">
+          <div>
+            <div class="ri-sistema-topo">
+              <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+              <h3 data-i18n="sys_lib_t">Biblioteca, Livros e Pergamum</h3>
+            </div>
+            <p data-i18n="sys_lib_p">Acervo físico do campus, catálogo Pergamum, normas ABNT e Biblioteca Virtual Pearson (via menu Links Úteis do SUAP).</p>
+          </div>
+          <div class="ri-sistema-acoes">
+            <a class="ri-button" href="https://gru.ifsp.edu.br/biblioteca" target="_blank" rel="noopener" data-i18n="sys_lib_btn1">Biblioteca GRU</a>
+            <a class="ri-button" href="https://ifsp.pergamum.com.br/" target="_blank" rel="noopener" data-i18n="sys_lib_btn2">Catálogo Pergamum</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DOCUMENTAÇÃO OFICIAL FIXADA — IFSP & PEC-G
+         Permite ler o resumo das portarias aqui e abrir o PDF completo
+    ========================================================= -->
+    <section class="ri-card-full ri-prose ri-pecg-destaque" id="documentos-oficiais" aria-labelledby="titulo-docs-oficiais">
+      <h2 id="titulo-docs-oficiais">
+        <svg class="ri-svg ri-svg--titulo" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" />
+        </svg>
+        <span data-i18n="docs_title">Documentação Oficial Fixada — IFSP e PEC-G (Leitura e PDFs)</span>
+      </h2>
+      <p data-i18n="docs_intro">
+        Consulte os pontos principais das normativas institucionais do IFSP diretamente nos blocos abaixo ou abra os documentos oficiais na íntegra.
+      </p>
+
+      <div class="accordion" id="docs-ifsp-accordion">
+        <details>
+          <summary data-i18n="docs_d1_sum">Política de Internacionalização do IFSP — Portaria nº 6.049/IFSP</summary>
+          <div class="accordion-body">
+            <p data-i18n="docs_d1_p1">
+              Regulamentada pela Portaria nº 6.049/IFSP (em substituição à Portaria nº 4.557/2019), a normativa amplia o escopo da internacionalização na instituição, articulando ensino, pesquisa, extensão e gestão de forma transversal, tanto na mobilidade transfronteiriça quanto na "internacionalização em casa" e no diálogo entre comunidades interna e externa.
+            </p>
+            <p data-i18n="docs_d1_p2">
+              Entre seus pilares estão a democratização do acesso, a reciprocidade nas parcerias, o alinhamento aos Objetivos de Desenvolvimento Sustentável (ODS) da ONU e o acolhimento de pessoas em situação de vulnerabilidade ou deslocamento forçado.
+            </p>
+            <p class="ri-links">
+              <a class="ri-button" href="https://www.ifsp.edu.br/index.php/ultimas-noticias/6140-ifsp-atualiza-politicas-de-internacionalizacao-e-linguistica-e-regulamenta-celins" target="_blank" rel="noopener" data-i18n="docs_d1_btn">Ler matéria oficial no portal do IFSP</a>
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary data-i18n="docs_d2_sum">Política Linguística Institucional do IFSP — Portaria nº 6.050/IFSP</summary>
+          <div class="accordion-body">
+            <p data-i18n="docs_d2_p1">
+              Por meio da Portaria nº 6.050/IFSP (em substituição à Portaria nº 4.722/2019), o Instituto reafirma o compromisso com o plurilinguismo e a pluralidade sociocultural nos campi.
+            </p>
+            <p data-i18n="docs_d2_p2">
+              A norma institui a Comissão de Políticas Linguísticas (CPL), encarregada de elaborar o planejamento estratégico anual e definir indicadores para avaliar as ações linguísticas em sintonia com a internacionalização, mantendo o foco na inclusão de migrantes e refugiados.
+            </p>
+            <p class="ri-links">
+              <a class="ri-button" href="https://www.ifsp.edu.br/images/2026/09-setembro/SET_PORT_6050_Institui_Politica_Linguistica_de_Ensino_Pesquisa_e_Extenso.pdf" target="_blank" rel="noopener" data-i18n="docs_d2_btn">Abrir PDF da Portaria nº 6.050 (IFSP)</a>
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary data-i18n="docs_d3_sum">Regulamento dos Centros de Línguas (CeLin) — Portaria nº 6.051/IFSP</summary>
+          <div class="accordion-body">
+            <p data-i18n="docs_d3_p1">
+              A Portaria nº 6.051/IFSP (que revoga a Portaria nº 2.567/2016) atualiza o funcionamento dos Centros de Línguas, vinculando-os oficialmente à Coordenação de Relações Internacionais (CRI/PRX/Reitoria).
+            </p>
+            <p data-i18n="docs_d3_p2">
+              Com atuação integrada no ensino, pesquisa e extensão, o CeLin tem a missão de democratizar o aprendizado de idiomas e estimular a comunicação intercultural por meio de cursos em diferentes níveis e modalidades, além de atividades culturais e educativas.
+            </p>
+            <p class="ri-links">
+              <a class="ri-button" href="https://www.ifsp.edu.br/images/2026/09-setembro/SET_PORT_6051_Aprova_Atualizao_do_Regulamento_do_Centro_de_Lnguas_CeLin.pdf" target="_blank" rel="noopener" data-i18n="docs_d3_btn">Abrir PDF da Portaria nº 6.051 (IFSP)</a>
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary data-i18n="docs_d4_sum">Manual do Estudante-Convênio PEC-G (Ministério das Relações Exteriores — MRE / DCE)</summary>
+          <div class="accordion-body">
+            <p data-i18n="docs_d4_p1">
+              Normativa federal oficial que rege direitos e deveres do estudante PEC-G no Brasil: regras do visto VITEM-IV, registro na Polícia Federal em 30 dias (RNE/CRNM), inscrição no CPF, traduções juramentadas, atendimento gratuito no SUS e critérios para bolsas acadêmicas e estágios.
+            </p>
+            <p class="ri-links">
+              <a class="ri-button" href="../Manual%20PEC-G%20Itamaraty.pdf" target="_blank" rel="noopener" data-i18n="docs_d4_btn">Abrir PDF do Manual PEC-G (Cópia local)</a>
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. RELATO REAL DE PERMANÊNCIA — VANESIO NICANDRO TÉ
+    ========================================================= -->
+    <section class="ri-card-full ri-prose" id="relatos" aria-labelledby="titulo-relatos">
+      <h2 id="titulo-relatos">
+        <svg class="ri-svg ri-svg--titulo" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        <span data-i18n="s2_title">2. Relatos de Permanência — Experiência Real no Campus Guarulhos</span>
+      </h2>
+
+      <div class="ri-perfil-banner">
+        <div class="ri-perfil-avatar" aria-hidden="true">VN</div>
+        <div class="ri-perfil-dados">
+          <h3 data-i18n="s2_banner_name">Vanesio Nicandro Té — Estudante PEC-G (Guiné-Bissau)</h3>
+          <p data-i18n="s2_banner_meta">
+            Engenharia de Computação · IFSP Campus Guarulhos · Membro Discente da Comissão de Ações Internacionais (Gu3080978)
+          </p>
+        </div>
+        <a class="btn-galeria" href="#depoimento-integra" data-i18n="s2_banner_btn">Ler depoimento na íntegra</a>
+      </div>
+
+      <p data-i18n="s2_intro">
+        Para que novos estudantes estrangeiros não precisem descobrir tudo sozinhos nos primeiros meses, organizamos o relato do Vanesio em uma jornada por etapas — destacando os desafios reais de moradia, transporte, documentação e adaptação acadêmica em Guarulhos.
+      </p>
+
+      <h3 data-i18n="s2_tl_heading">Linha do tempo dos principais desafios e aprendizados</h3>
+      <div class="ri-timeline">
+        <div class="ri-timeline-item">
+          <span class="data" data-i18n="s2_t1_date">Etapa 1 · Chegada ao Brasil</span>
+          <p>
+            <strong data-i18n="s2_t1_lbl">Incerteza na recepção no aeroporto:</strong> <span data-i18n="s2_t1_txt">Ao sair da Guiné-Bissau após conquistar a vaga pelo PEC-G, não havia garantia prévia de quem o receberia. Seu pai articulou um contato conterrâneo residente no Brasil e a equipe do IFSP também enviou alguém para buscá-lo no aeroporto após troca de e-mails.</span>
+          </p>
+        </div>
+
+        <div class="ri-timeline-item">
+          <span class="data" data-i18n="s2_t2_date">Etapa 2 · Busca por Moradia</span>
+          <p>
+            <strong data-i18n="s2_t2_lbl">Dificuldade em achar lugar próximo ao campus:</strong> <span data-i18n="s2_t2_txt">Os links iniciais enviados não resultaram em moradia adequada. A solução veio pela rede solidária com outro estudante do seu país residente em Guarulhos, que ajudou a encontrar um quarto — ainda que distante do campus.</span>
+          </p>
+        </div>
+
+        <div class="ri-timeline-item">
+          <span class="data" data-i18n="s2_t3_date">Etapa 3 · Transporte Urbano</span>
+          <p>
+            <strong data-i18n="s2_t3_lbl">Aprender ônibus, bilhete e rotas:</strong> <span data-i18n="s2_t3_txt">Morando longe do campus, o desafio imediato foi entender como funcionava o cartão de ônibus em Guarulhos e aprender a usar o Google Maps para conseguir chegar às aulas no horário.</span>
+          </p>
+        </div>
+
+        <div class="ri-timeline-item">
+          <span class="data" data-i18n="s2_t4_date">Etapa 4 · Acolhimento no Campus</span>
+          <p>
+            <strong data-i18n="s2_t4_lbl">Orientação presencial com a equipe do IFSP:</strong> <span data-i18n="s2_t4_txt">Um encontro noturno com representantes do campus para apresentar os espaços e explicar o funcionamento da instituição foi decisivo para que ele começasse a se situar.</span>
+          </p>
+        </div>
+
+        <div class="ri-timeline-item">
+          <span class="data" data-i18n="s2_t5_date">Etapa 5 · Burocracia e Custos</span>
+          <p>
+            <strong data-i18n="s2_t5_lbl">Alerta sobre taxas desnecessárias:</strong> <span data-i18n="s2_t5_txt">A etapa documental exigiu muitos deslocamentos e gerou um gasto de quase R$ 400 em um documento que, mais tarde, ele descobriu que não precisava ter pago.</span>
+          </p>
+        </div>
+
+        <div class="ri-timeline-item">
+          <span class="data" data-i18n="s2_t6_date">Etapa 6 · Manutenção Financeira</span>
+          <p>
+            <strong data-i18n="s2_t6_lbl">Imprevisto com o termo de compromisso:</strong> <span data-i18n="s2_t6_txt">Quando a pessoa que assinou o termo de responsabilidade financeira enfrentou dificuldades e não pôde ajudar, o sustento passou a depender do sacrifício da mãe (para alimentação) e do apoio de um tio (para o aluguel).</span>
+          </p>
+        </div>
+
+        <div class="ri-timeline-item">
+          <span class="data" data-i18n="s2_t7_date">Etapa 7 · Vida Acadêmica</span>
+          <p>
+            <strong data-i18n="s2_t7_lbl">Sistema de ensino e aplicativo institucional:</strong> <span data-i18n="s2_t7_txt">O ritmo de ensino era muito diferente do que conhecia, e no início ele não sabia usar o sistema nem o aplicativo da instituição. A ajuda dos colegas de turma com dicas de estudo e tarefas salvou os primeiros meses.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="ri-grid-compact">
+        <div class="ri-mini-card">
+          <h4>
+            <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span data-i18n="s2_l1_title">Evite gastos desnecessários</span>
+          </h4>
+          <p data-i18n="s2_l1_p">Antes de pagar por qualquer documento, protocolo ou tradução, confirme com a Coordenadoria de Ações Internacionais (CRI) do IFSP e o Manual do Itamaraty se o documento é realmente exigido ou se há isenção/serviço gratuito.</p>
+        </div>
+        <div class="ri-mini-card">
+          <h4>
+            <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span data-i18n="s2_l2_title">Conecte-se antes de embarcar</span>
+          </h4>
+          <p data-i18n="s2_l2_p">Estudantes estrangeiros já matriculados no IFSP Guarulhos e residentes na cidade formam uma rede essencial para achar moradia compartilhada, entender o transporte e fazer a recepção no aeroporto.</p>
+        </div>
+        <div class="ri-mini-card">
+          <h4>
+            <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+            <span data-i18n="s2_l3_title">Não hesite em pedir ajuda</span>
+          </h4>
+          <p data-i18n="s2_l3_p">Sistemas acadêmicos, matrícula e aplicativos do campus parecem complexos no começo. Apoiar-se em colegas, veteranos e professores faz parte da adaptação intercultural.</p>
+        </div>
+      </div>
+
+      <div class="accordion" id="depoimento-integra">
+        <h3 id="titulo-depoimento-integra" class="ri-subtitulo-secao" data-i18n="s2_acc_heading">Depoimento completo e espaço para novos relatos</h3>
+        <details open>
+          <summary data-i18n="s2_acc1_sum">Depoimento na íntegra — Vanesio Nicandro Té (Guiné-Bissau · Engenharia de Computação)</summary>
+          <div class="accordion-body">
+            <p data-i18n="s2_acc1_note">Registro original do depoimento entregue à Coordenadoria de Ações Internacionais do IFSP Campus Guarulhos:</p>
+            <div class="ri-depoimento ri-depoimento--no-acordeao">
+              <p data-story-p="0">
+                &ldquo;Quando consegui a bolsa, já foi uma caminhada bem difícil. Sair do meu país para vir para cá parecia um sonho, mas também trazia muita incerteza. Eu não tinha ninguém certo para me receber quando chegasse. O meu pai tinha conversado com uma pessoa do meu país que morava aqui, que disse que ia me buscar no aeroporto; também enviei e-mail para a faculdade, que mandou alguém para me receber. No fim, essa pessoa chegou primeiro; eu avisei a equipe da faculdade que ia ficar com ele, e assim comecei a minha vida aqui.&rdquo;
+              </p>
+              <p data-story-p="1">
+                &ldquo;O primeiro grande desafio foi achar um lugar para morar perto da faculdade. A faculdade me mandou vários links, mas não consegui encontrar nada adequado. Depois consegui contato com outro estudante do meu país que estuda aqui em Guarulhos, e ele me ajudou a arrumar um lugar, só que era bem longe da faculdade. Aí veio todo o desafio de aprender o transporte, eu não sabia como funcionava o cartão no ônibus, nem como usar o Google Maps para chegar até a aula.&rdquo;
+              </p>
+              <p data-story-p="2">
+                &ldquo;Um dia à noite, marquei com a equipe da faculdade. Eles me mostraram todo o campus, explicaram como funcionava tudo. Esse momento me ajudou bastante a me situar, mas ainda tinha um monte de barreiras pela frente.&rdquo;
+              </p>
+              <p data-story-p="3">
+                &ldquo;A parte dos documentos foi uma das mais difíceis. Andei bastante, passei por muita burocracia e gastei quase 400 reais para fazer um papel que, depois descobri, nem precisava ter pago. A responsabilidade financeira também complicou tudo, a pessoa que assinou o meu termo de compromisso não conseguiu me ajudar como esperava, dizendo que estava com problemas financeiros.&rdquo;
+              </p>
+              <p data-story-p="4">
+                &ldquo;Sem esse apoio tive que correr atrás de tudo sozinho, pagar aluguel, me alimentar, manter a minha trajetória aqui. A minha mãe, que não trabalha, tem que se sacrificar muito para mandar dinheiro para eu comer, e o meu tio ajuda com o aluguel. Ver ela se esforçar tanto me dá força, mas também é pesado saber de todo o sacrifício dela.&rdquo;
+              </p>
+              <p data-story-p="5">
+                &ldquo;Na faculdade, o ensino é totalmente diferente do que eu conhecia. Eu não sabia por onde começar, não entendia o sistema, nem sabia usar o aplicativo da instituição. Por isso contei muito com o apoio de outros colegas, eles me passaram dicas de como estudar, como resolver as tarefas, me deram informações que me salvaram nos primeiros meses. Esse apoio foi uma das coisas que mais me motivou.&rdquo;
+              </p>
+              <p data-story-p="6">
+                &ldquo;Quero deixar isso para quem vem pelo PEC-G: a trajetória é cheia de surpresas, burocracia e dificuldades que a gente nem imagina. Não tem vergonha de ficar perdido, de pedir ajuda, de procurar quem já passou por isso. A força vem da família que apoia lá longe, dos colegas que aparecem aqui e da nossa própria vontade de seguir.&rdquo;
+              </p>
+              <p class="autor">— Vanesio Nicandro Té (Guiné-Bissau · Engenharia de Computação — IFSP Guarulhos)</p>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary data-i18n="s2_acc2_sum">Espaço previsto no portal para próximos relatos de permanência (Angola, Quênia, São Tomé e Príncipe)</summary>
+          <div class="accordion-body">
+            <p data-i18n="s2_acc2_p">
+              Na evolução deste protótipo dentro do site da Coordenadoria do IFSP Guarulhos, novos relatos estruturados poderão ser adicionados no mesmo formato pelos demais estudantes do PEC-G do campus (como Francisco Adão Segunda, Laumene Elizabeth da Fonseca, Kennedy Kangethe Nganga e Sicer Manuel Maquengo Vaz Bandeira), ampliando o banco de dicas de bairros, moradias compartilhadas e adaptação acadêmica.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. LOCAIS DE PERMANÊNCIA, MORADIA & CUSTO DE VIDA
+    ========================================================= -->
+    <section class="ri-card-full ri-prose" id="moradia" aria-labelledby="titulo-moradia">
+      <h2 id="titulo-moradia">
+        <svg class="ri-svg ri-svg--titulo" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        <span data-i18n="s3_title">3. Locais de Permanência, Moradia e Custo de Vida</span>
+      </h2>
+      <p data-i18n="s3_intro">
+        Encontrar onde morar é o primeiro desafio prático de quem chega de outro país. Como o IFSP Campus Guarulhos não conta com moradia estudantil própria, a busca envolve escolher bem a região de acordo com a rede de ônibus até a Vila Rio de Janeiro, usar hospedagem temporária nos primeiros dias e validar exigências contratuais (como CPF) antes de assumir aluguel de longo prazo.
+      </p>
+
+      <div class="tabs">
+        <div class="tablist-scroller" role="tablist" focusgroup="tablist nomemory" aria-label="Informações de moradia e custo de vida">
+          <button type="button" role="tab" id="tab-onde-morar" aria-selected="true" focusgroupstart data-i18n="s3_tab1">Tipos de Moradia e Busca</button>
+          <button type="button" role="tab" id="tab-regioes" aria-selected="false" data-i18n="s3_tab2">Regiões de Guarulhos</button>
+          <button type="button" role="tab" id="tab-custos" aria-selected="false" data-i18n="s3_tab3">Custo de Vida Estimado</button>
+        </div>
+
+        <div class="tab-panels">
+          <div role="tabpanel" aria-labelledby="tab-onde-morar" tabindex="0">
+            <div class="tab-panel-body">
+              <div class="ri-grid-compact ri-grid-compact--sem-topo">
+                <div class="ri-mini-card">
+                  <h3 data-i18n="s3_h1_t">1. Chegada temporária (primeiras semanas)</h3>
+                  <p data-i18n="s3_h1_p">Plataformas de hospedagem temporária (como Booking.com, Airbnb e HousingAnywhere) ajudam a garantir um local seguro nos primeiros dias enquanto você conhece os bairros de Guarulhos presencialmente.</p>
+                </div>
+                <div class="ri-mini-card">
+                  <h3 data-i18n="s3_h2_t">2. Repúblicas e quartos compartilhados</h3>
+                  <p data-i18n="s3_h2_p">Casas ou apartamentos divididos entre estudantes permitem partilhar aluguel, internet, energia e alimentação. Em Guarulhos, o contato com estudantes internacionais veteranos facilita encontrar opções confiáveis.</p>
+                </div>
+                <div class="ri-mini-card">
+                  <h3 data-i18n="s3_h3_t">3. Cuidados antes de assinar contrato</h3>
+                  <p data-i18n="s3_h3_p">O Manual PEC-G (Itamaraty) alerta que o CPF é exigido para contratos de aluguel. Teste o trajeto real de ônibus até a Av. Salgado Filho, 3501 no horário das aulas e peça orientação à CRI antes de pagar caução ou taxas.</p>
+                </div>
+              </div>
+              <div class="ri-alerta ri-alerta--verde">
+                <span class="ri-alerta-icone" aria-hidden="true">
+                  <svg class="ri-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" />
+                  </svg>
+                </span>
+                <div>
+                  <strong data-i18n="s3_tip_lbl">Dica de permanência (do relato do Vanesio):</strong> <span data-i18n="s3_tip_txt">Nem sempre o primeiro link recebido resolve. Antes de viajar, avise a Coordenadoria de Ações Internacionais do IFSP e peça contato com estudantes veteranos do PEC-G que já moram em Guarulhos para visitar os bairros acompanhado(a).</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-regioes" hidden="until-found">
+            <div class="tab-panel-body">
+              <p data-i18n="s3_reg_intro">
+                Principais referências geográficas em Guarulhos para estudantes matriculados no IFSP Campus Guarulhos:
+              </p>
+              <div class="ri-grid-compact">
+                <div class="ri-mini-card">
+                  <h3 data-i18n="s3_r1_t">Vila Rio de Janeiro (Entorno do Campus)</h3>
+                  <p data-i18n="s3_r1_p">Onde fica o IFSP Guarulhos (Av. Salgado Filho, 3501). Região com comércio local, supermercado (Carrefour Vila Rio) e acesso a pé às aulas. Alta demanda por moradia; vale pesquisar ruas vizinhas com antecedência.</p>
+                </div>
+                <div class="ri-mini-card">
+                  <h3 data-i18n="s3_r2_t">Centro, Macedo e Av. Paulo Faccini</h3>
+                  <p data-i18n="s3_r2_p">Concentram bancos, serviços públicos, farmácias, mercados maiores e fácil conexão de ônibus (ex.: linha 210) direto pela Av. Salgado Filho até o campus em poucos minutos.</p>
+                </div>
+                <div class="ri-mini-card">
+                  <h3 data-i18n="s3_r3_t">Vila Galvão, Cocaia e Ponte Grande</h3>
+                  <p data-i18n="s3_r3_p">Bairros residenciais atendidos por linhas municipais frequentes (como 250 e 361) e pelas linhas metropolitanas EMTU (443 e 555) que conectam Guarulhos às estações Penha e Armênia do Metrô de São Paulo.</p>
+                </div>
+                <div class="ri-mini-card">
+                  <h3 data-i18n="s3_r4_t">Região do Aeroporto (GRU) e Pimentas</h3>
+                  <p data-i18n="s3_r4_p">O Aeroporto Internacional fica na própria cidade de Guarulhos. Já a região dos Pimentas concentra forte comunidade estudantil e rede de apoio internacional, exigindo planejamento de deslocamento até a Vila Rio de Janeiro.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-custos" hidden="until-found">
+            <div class="tab-panel-body">
+              <p data-i18n="s3_cost_intro">
+                Valores mensais estimados para planejamento financeiro inicial no Estado de São Paulo. Como Guarulhos integra a Região Metropolitana de São Paulo, utilize a primeira coluna numérica como referência de segurança (os custos reais variam conforme compartilhamento de moradia).
+              </p>
+
+              <div tabindex="0" role="region" aria-labelledby="caption-custos" class="table-wrapper">
+                <table class="tabela-custos">
+                  <caption id="caption-custos" data-i18n="s3_cost_cap">Estimativa mensal de custo de vida — Região Metropolitana de São Paulo e interior</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="s3_th_cat">Categoria</th>
+                      <th scope="col" data-i18n="s3_th_sp">São Paulo e Região Metropolitana (mês)</th>
+                      <th scope="col" data-i18n="s3_th_int">Demais cidades de SP (mês)</th>
+                      <th scope="col" data-i18n="s3_th_obs">Observação para Guarulhos</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row" data-i18n="s3_r_h">Moradia</th>
+                      <td>R$ 1.500,00</td>
+                      <td>R$ 1.200,00</td>
+                      <td data-i18n="s3_r_h_obs">Quartos compartilhados ou repúblicas ajudam a reduzir o valor individual.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-i18n="s3_r_f">Alimentação</th>
+                      <td>R$ 800,00</td>
+                      <td>R$ 600,00</td>
+                      <td data-i18n="s3_r_f_obs">Cozinhar em casa e pesquisar mercados locais reduz custos nos primeiros meses.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-i18n="s3_r_t">Transporte Público</th>
+                      <td>R$ 400,00</td>
+                      <td>R$ 300,00</td>
+                      <td data-i18n="s3_r_t_obs">Solicitar passe escolar assim que regularizar matrícula e filiação documental.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-i18n="s3_r_tot">Total estimado</th>
+                      <td><strong>R$ 2.700,00</strong></td>
+                      <td><strong>R$ 2.100,00</strong></td>
+                      <td data-i18n="s3_r_tot_obs">Reserve margem extra na chegada para taxas iniciais (RNE/CRNM e cópias).</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="ri-alerta ri-alerta--atencao">
+                <span class="ri-alerta-icone" aria-hidden="true">
+                  <svg class="ri-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2" /><line x1="1" y1="10" x2="23" y2="10" />
+                  </svg>
+                </span>
+                <div>
+                  <strong data-i18n="s3_cost_warn_lbl">Atenção financeira (PEC-G):</strong> <span data-i18n="s3_cost_warn_txt">O estudante deve comprovar recursos suficientes para sua manutenção, pois o programa proíbe vínculo empregatício remunerado. Tenha dinheiro em espécie ou cartão internacional para os primeiros dias até conseguir abrir conta bancária com CPF e protocolo do CRNM/RNE.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. GOOGLE MAPS, TRANSPORTE PÚBLICO E CARTÕES DE PASSAGEM
+    ========================================================= -->
+    <section class="ri-card-full ri-prose" id="campus-transporte" aria-labelledby="titulo-campus">
+      <h2 id="titulo-campus">
+        <svg class="ri-svg ri-svg--titulo" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
+        </svg>
+        <span data-i18n="s4_title">4. Google Maps, Transporte Público e Cartões de Viagem</span>
+      </h2>
+      <p data-i18n="s4_intro">
+        Explore no mapa interativo (OpenStreetMap/Leaflet) os pontos-chave ao redor do IFSP Guarulhos, alterne para o mapa e rotas do Google Maps / My Maps, ou abra diretamente sua rota de transporte público no celular.
+      </p>
+
+      <!-- Abas de visualização do mapa: Opção 3 (Leaflet) e Opção 1 (Google Maps / My Maps) -->
+      <div class="tabs">
+        <div class="tablist-scroller" role="tablist" focusgroup="tablist nomemory" aria-label="Modos de visualização do mapa de transporte">
+          <button type="button" role="tab" id="tab-mapa-leaflet" aria-selected="true" focusgroupstart data-i18n="s4_tab_leaflet">
+            Mapa Interativo de Pontos (OpenStreetMap)
+          </button>
+          <button type="button" role="tab" id="tab-mapa-google" aria-selected="false" data-i18n="s4_tab_google">
+            Google Maps, My Maps e Origens
+          </button>
+        </div>
+
+        <div class="tab-panels">
+          <!-- ABA 1 — OPÇÃO 3: LEAFLET.JS + OPENSTREETMAP (GRATUITO, SEM API KEY) -->
+          <div role="tabpanel" aria-labelledby="tab-mapa-leaflet">
+            <div class="tab-panel-body">
+              <!-- Botões de foco rápido nos marcadores do mapa Leaflet -->
+              <div class="ri-rotas-botoes" role="group" aria-label="Filtrar foco no mapa interativo">
+                <button type="button" class="ri-rota-btn" data-leaflet-focus="all" aria-pressed="true" data-i18n="s4_lf_all">Visão geral da região</button>
+                <button type="button" class="ri-rota-btn" data-leaflet-focus="campus" aria-pressed="false" data-i18n="s4_lf_campus">Campus e pontos de ônibus</button>
+                <button type="button" class="ri-rota-btn" data-leaflet-focus="stations" aria-pressed="false" data-i18n="s4_lf_stations">Estações CECAP e Metrô Tucuruvi</button>
+                <button type="button" class="ri-rota-btn" data-leaflet-focus="guarupass" aria-pressed="false" data-i18n="s4_lf_guarupass">Posto Guarupass e Aeroporto GRU</button>
+              </div>
+
+              <!-- Mapa montado via JS em js/site-nav.js sobre o container #leaflet-campus-map -->
+              <div
+                id="leaflet-campus-map"
+                class="ri-leaflet-box"
+                role="region"
+                aria-label="Mapa interativo Leaflet com campus IFSP Guarulhos, pontos de ônibus, estações e Guarupass"
+              ></div>
+
+              <!-- Legenda visual das camadas coloridas do mapa -->
+              <div class="ri-mapa-legenda" aria-label="Legenda dos marcadores do mapa">
+                <span class="ri-legenda-item">
+                  <span class="ri-legenda-cor ri-legenda-cor--ifsp" aria-hidden="true"></span>
+                  <span data-i18n="s4_leg_ifsp">Campus IFSP Guarulhos</span>
+                </span>
+                <span class="ri-legenda-item">
+                  <span class="ri-legenda-cor ri-legenda-cor--bus" aria-hidden="true"></span>
+                  <span data-i18n="s4_leg_bus">Pontos de ônibus (Av. Salgado Filho)</span>
+                </span>
+                <span class="ri-legenda-item">
+                  <span class="ri-legenda-cor ri-legenda-cor--trem" aria-hidden="true"></span>
+                  <span data-i18n="s4_leg_trem">CPTM CECAP (L13) e Metrô Tucuruvi (L1)</span>
+                </span>
+                <span class="ri-legenda-item">
+                  <span class="ri-legenda-cor ri-legenda-cor--cartao" aria-hidden="true"></span>
+                  <span data-i18n="s4_leg_cartao">Posto Guarupass e Aeroporto GRU</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ABA 2 — OPÇÃO 1: GOOGLE MAPS & GOOGLE MY MAPS INCORPORADO -->
+          <div role="tabpanel" aria-labelledby="tab-mapa-google" hidden="until-found">
+            <div class="tab-panel-body">
+              <div class="ri-mapa-layout" id="mapa-rotas">
+                <div class="ri-mapa-painel">
+                  <h3 data-i18n="s4_map_heading">Escolha o ponto de partida até o IFSP Guarulhos</h3>
+
+                  <div class="ri-rotas-botoes" role="group" aria-label="Pontos de partida para o IFSP Guarulhos">
+                    <button type="button" class="ri-rota-btn" data-route="gru" aria-pressed="true" data-i18n="s4_rt_gru">Aeroporto GRU</button>
+                    <button type="button" class="ri-rota-btn" data-route="cecap" aria-pressed="false" data-i18n="s4_rt_cecap">CPTM Linha 13 (CECAP)</button>
+                    <button type="button" class="ri-rota-btn" data-route="tucuruvi" aria-pressed="false" data-i18n="s4_rt_tucuruvi">Metrô Tucuruvi (L1-Azul)</button>
+                    <button type="button" class="ri-rota-btn" data-route="armenia" aria-pressed="false" data-i18n="s4_rt_armenia">Metrô Armênia (EMTU 555)</button>
+                    <button type="button" class="ri-rota-btn" data-route="penha" aria-pressed="false" data-i18n="s4_rt_penha">Metrô Penha (EMTU 443)</button>
+                    <button type="button" class="ri-rota-btn" data-route="centro" aria-pressed="false" data-i18n="s4_rt_centro">Centro / Paulo Faccini</button>
+                    <button type="button" class="ri-rota-btn" data-route="tiete" aria-pressed="false" data-i18n="s4_rt_tiete">Rodoviária Tietê</button>
+                  </div>
+
+                  <div class="ri-rota-resumo" aria-live="polite">
+                    <strong id="rota-titulo">Aeroporto Internacional de Guarulhos (GRU) -&gt; Campus</strong>
+                    <p id="rota-descricao">Desembarque dentro de Guarulhos. Use táxi oficial Guarucoop, Uber nos Terminais 1, 2 ou 3, ou consulte no Google Maps a combinação de ônibus municipais até a Av. Salgado Filho.</p>
+                    <p id="rota-cartao" class="ri-rota-cartao">Cartão recomendado após matrícula: Bilhete Único Guarulhos (Guarupass).</p>
+                  </div>
+
+                  <p class="ri-links ri-links--sem-topo">
+                    <a
+                      id="rota-google-maps-link"
+                      class="ri-button"
+                      href="https://www.google.com/maps/dir/?api=1&amp;origin=Aeroporto+Internacional+de+Guarulhos,+Guarulhos+-+SP&amp;destination=IFSP+Campus+Guarulhos,+Av.+Salgado+Filho,+3501,+Guarulhos+-+SP&amp;travelmode=transit"
+                      target="_blank"
+                      rel="noopener"
+                      data-i18n="s4_map_cta"
+                    >
+                      Abrir rota de transporte público no Google Maps
+                    </a>
+                  </p>
+                </div>
+
+                <div class="ri-mapa-quadro">
+                  <!--
+                    GUIA RÁPIDO — GOOGLE MY MAPS PERSONALIZADO (OPÇÃO 1):
+                    1. Acesse https://www.google.com/mymaps com a conta institucional do projeto.
+                    2. Crie o mapa "IFSP Guarulhos - Guia de Transporte PEC-G" com camadas:
+                       Campus IFSP, Pontos de Ônibus (Av. Salgado Filho), Estações (CECAP e Tucuruvi) e Posto Guarupass.
+                    3. Clique em Compartilhar (deixe público na web) -> menu de 3 pontinhos -> Incorporar ao meu site.
+                    4. Quando tiver o link do My Maps, basta substituir o atributo src abaixo pelo link:
+                       https://www.google.com/maps/d/embed?mid=SEU_ID_DO_MY_MAPS
+                  -->
+                  <iframe
+                    id="mapa-google-iframe"
+                    title="Mapa do IFSP Campus Guarulhos e conexões de transporte no Google Maps"
+                    src="https://www.google.com/maps?q=IFSP+Campus+Guarulhos,+Av.+Salgado+Filho,+3501,+Guarulhos+-+SP&amp;output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                  ></iframe>
+                </div>
+              </div>
+
+              <div class="ri-alerta">
+                <span class="ri-alerta-icone" aria-hidden="true">
+                  <svg class="ri-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" />
+                  </svg>
+                </span>
+                <div>
+                  <strong data-i18n="s4_mymaps_lbl">Personalização com Google My Maps (sem API key):</strong>
+                  <span data-i18n="s4_mymaps_txt">A equipe do IFSP pode criar um mapa próprio em google.com/mymaps com camadas para campus, pontos de parada, CECAP, Metrô Tucuruvi e postos Guarupass, e substituir o link do iframe acima em apenas 1 linha de HTML.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPÇÃO 2: LINKS DIRETOS DE ROTAS INTELIGENTES NO GOOGLE MAPS (TRANSIT + GPS) -->
+      <h3 class="ri-subtitulo-secao" data-i18n="s4_quick_heading">Rotas Inteligentes de Transporte Público (Abrir no Google Maps)</h3>
+      <div class="ri-rotas-acao-grid">
+        <div class="ri-rota-acao-card">
+          <div>
+            <h4>
+              <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+              </svg>
+              <span data-i18n="s4_q1_t">Chegando do Aeroporto (GRU)</span>
+            </h4>
+            <p data-i18n="s4_q1_p">Trajeto de ônibus e integração a partir dos terminais do Aeroporto Internacional até o IFSP Guarulhos.</p>
+          </div>
+          <a
+            class="ri-button"
+            href="https://www.google.com/maps/dir/?api=1&amp;origin=Aeroporto+Internacional+de+Guarulhos,+Guarulhos+-+SP&amp;destination=IFSP+Campus+Guarulhos,+Av.+Salgado+Filho,+3501,+Guarulhos+-+SP&amp;travelmode=transit"
+            target="_blank"
+            rel="noopener"
+            data-i18n="s4_q1_btn"
+          >
+            Ver rota de ônibus (GRU)
+          </a>
+        </div>
+
+        <div class="ri-rota-acao-card">
+          <div>
+            <h4>
+              <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="16" rx="2" /><path d="M4 11h16" /><path d="M12 3v8" /><path d="m8 19-2 3" /><path d="m18 22-2-3" />
+              </svg>
+              <span data-i18n="s4_q2_t">Saindo da Estação CECAP</span>
+            </h4>
+            <p data-i18n="s4_q2_p">Ligação da CPTM Linha 13-Jade com as linhas municipais rumo à Av. Salgado Filho e Vila Rio.</p>
+          </div>
+          <a
+            class="ri-button"
+            href="https://www.google.com/maps/dir/?api=1&amp;origin=Estação+Guarulhos-CECAP+CPTM,+Guarulhos+-+SP&amp;destination=IFSP+Campus+Guarulhos,+Av.+Salgado+Filho,+3501,+Guarulhos+-+SP&amp;travelmode=transit"
+            target="_blank"
+            rel="noopener"
+            data-i18n="s4_q2_btn"
+          >
+            Ver ônibus direto (CECAP)
+          </a>
+        </div>
+
+        <div class="ri-rota-acao-card">
+          <div>
+            <h4>
+              <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="16" rx="2" /><path d="M4 11h16" /><path d="M8 15h.01" /><path d="M16 15h.01" /><path d="m8 19-2 3" /><path d="m18 22-2-3" />
+              </svg>
+              <span data-i18n="s4_q3_t">Saindo do Metrô Tucuruvi</span>
+            </h4>
+            <p data-i18n="s4_q3_p">Linhas intermunicipais EMTU (003, 110, 532) e integração municipal até o campus na Av. Salgado Filho.</p>
+          </div>
+          <a
+            class="ri-button"
+            href="https://www.google.com/maps/dir/?api=1&amp;origin=Estação+Tucuruvi+do+Metrô,+São+Paulo+-+SP&amp;destination=IFSP+Campus+Guarulhos,+Av.+Salgado+Filho,+3501,+Guarulhos+-+SP&amp;travelmode=transit"
+            target="_blank"
+            rel="noopener"
+            data-i18n="s4_q3_btn"
+          >
+            Ver linhas (Tucuruvi)
+          </a>
+        </div>
+
+        <div class="ri-rota-acao-card ri-rota-acao-card--gps">
+          <div>
+            <h4>
+              <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
+              </svg>
+              <span data-i18n="s4_q4_t">De onde estou agora (GPS)</span>
+            </h4>
+            <p data-i18n="s4_q4_p">O Google Maps usa seu GPS atual e cruza em tempo real as linhas da EMTU, CPTM, Metrô e ônibus de Guarulhos.</p>
+          </div>
+          <a
+            class="ri-button ri-button--verde"
+            href="https://www.google.com/maps/dir/?api=1&amp;destination=IFSP+Campus+Guarulhos,+Av.+Salgado+Filho,+3501,+Guarulhos+-+SP&amp;travelmode=transit"
+            target="_blank"
+            rel="noopener"
+            data-i18n="s4_q4_btn"
+          >
+            Rota da minha localização atual
+          </a>
+        </div>
+      </div>
+
+      <!-- Especificação dos cartões e redes de transporte (Guarupass, EMTU/TOP, CPTM, Metrô e SPTrans) -->
+      <h3 class="ri-subtitulo-secao" data-i18n="s4_cards_heading">Cartões de Transporte e Tutoriais (Guarupass, EMTU, CPTM, Metrô e SPTrans)</h3>
+      <div class="ri-grid-compact">
+        <div class="ri-mini-card">
+          <h4>
+            <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2" /><line x1="2" y1="10" x2="22" y2="10" />
+            </svg>
+            <span data-i18n="s4_card1_t">Guarupass — Ônibus Municipais de Guarulhos</span>
+          </h4>
+          <p data-i18n="s4_card1_p">Bilhete Único Escolar para linhas internas de Guarulhos (como 210, 250, 356 e 361). Exige formulário carimbado pela secretaria do IFSP, comprovante de matrícula, CPF/RG e comprovante de residência.</p>
+          <p class="ri-links">
+            <a class="ri-button" href="https://www.guarupass.com.br/" target="_blank" rel="noopener" data-i18n="s4_card1_btn">Portal e Tutorial Guarupass</a>
+          </p>
+        </div>
+
+        <div class="ri-mini-card">
+          <h4>
+            <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2" /><line x1="2" y1="10" x2="22" y2="10" />
+            </svg>
+            <span data-i18n="s4_card2_t">Cartão TOP &amp; EMTU — Ônibus Intermunicipais</span>
+          </h4>
+          <p data-i18n="s4_card2_p">Atende às linhas metropolitanas EMTU (443, 555) que ligam Guarulhos ao Metrô de São Paulo, além de trens da CPTM e estações do Metrô. O pedido escolar inicia após envio cadastral pela secretaria do campus.</p>
+          <p class="ri-links">
+            <a class="ri-button" href="https://www.emtu.sp.gov.br/passe/" target="_blank" rel="noopener" data-i18n="s4_card2_btn1">Passe Escolar EMTU</a>
+            <a class="ri-button" href="https://www.boradetop.com.br/" target="_blank" rel="noopener" data-i18n="s4_card2_btn2">Portal Cartão TOP</a>
+          </p>
+        </div>
+
+        <div class="ri-mini-card">
+          <h4>
+            <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="3" width="16" height="16" rx="2" /><path d="M4 11h16" /><path d="M12 3v8" /><path d="m8 19-2 3" /><path d="m18 22-2-3" />
+            </svg>
+            <span data-i18n="s4_card3_t">CPTM e Metrô de São Paulo</span>
+          </h4>
+          <p data-i18n="s4_card3_p">A Linha 13-Jade da CPTM atende as estações Guarulhos-CECAP e Aeroporto-Guarulhos; as linhas 1-Azul (Armênia) e 3-Vermelha (Penha) do Metrô conectam com ônibus EMTU rumo ao campus.</p>
+          <p class="ri-links">
+            <a class="ri-button" href="https://www.cptm.sp.gov.br/" target="_blank" rel="noopener" data-i18n="s4_card3_btn1">Trens CPTM</a>
+            <a class="ri-button" href="https://www.metro.sp.gov.br/" target="_blank" rel="noopener" data-i18n="s4_card3_btn2">Metrô de São Paulo</a>
+          </p>
+        </div>
+
+        <div class="ri-mini-card">
+          <h4>
+            <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2" /><line x1="2" y1="10" x2="22" y2="10" />
+            </svg>
+            <span data-i18n="s4_card4_t">SPTrans — Ônibus da Capital (São Paulo)</span>
+          </h4>
+          <p data-i18n="s4_card4_p">Caso more ou utilize ônibus dentro da cidade de São Paulo em conjunto com o metrô, consulte as regras e o cadastro do Bilhete Único de Estudante na SPTrans.</p>
+          <p class="ri-links">
+            <a class="ri-button" href="https://estudante.sptrans.com.br/" target="_blank" rel="noopener" data-i18n="s4_card4_btn">Portal Estudante SPTrans</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="ri-grid-compact">
+        <div class="ri-mini-card">
+          <h3>
+            <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+            </svg>
+            <span data-i18n="s4_air_t">Chegada no Aeroporto (GRU)</span>
+          </h3>
+          <ul>
+            <li><strong data-i18n="s4_air_1_lbl">Evite voos tarde da noite e feriados:</strong> <span data-i18n="s4_air_1_txt">transporte fica mais caro e há menos ônibus disponíveis.</span></li>
+            <li><strong data-i18n="s4_air_2_lbl">Transporte seguro:</strong> <span data-i18n="s4_air_2_txt">utilize a cooperativa oficial Guarucoop (tarifa padronizada no saguão), pontos de encontro Uber (Terminais 1, 2 e 3 via Wi-Fi gratuito do aeroporto) ou o Airport Bus Service (Terminal 2 para rodoviárias de SP).</span></li>
+            <li><strong data-i18n="s4_air_3_lbl">Alerta:</strong> <span data-i18n="s4_air_3_txt">recuse motoristas clandestinos na porta do desembarque.</span></li>
+          </ul>
+        </div>
+
+        <div class="ri-mini-card">
+          <h3>
+            <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18" /><path d="M5 21V7l7-4 7 4v14" /><path d="M9 21v-4h6v4" />
+            </svg>
+            <span data-i18n="s4_cam_t">Endereço e Espaços do Campus</span>
+          </h3>
+          <ul>
+            <li><strong data-i18n="s4_cam_1_lbl">Localização:</strong> <span data-i18n="s4_cam_1_txt">Av. Salgado Filho, 3501 — Vila Rio de Janeiro, Guarulhos - SP (próximo ao Carrefour Vila Rio e Av. Benjamin Harris Hunnicutt).</span></li>
+            <li><strong data-i18n="s4_cam_2_lbl">Acolhimento inicial:</strong> <span data-i18n="s4_cam_2_txt">agende atendimento com a Coordenadoria de Ações Internacionais (CRI) para tour presencial pelo campus.</span></li>
+            <li><strong data-i18n="s4_cam_3_lbl">Estrutura citada no portal:</strong> <span data-i18n="s4_cam_3_txt">Laboratório 4.0, Laboratório Maker, Laboratório de Energias Renováveis e Centro de Línguas (CeLin).</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="caption-onibus" class="table-wrapper">
+        <table class="tabela-onibus">
+          <caption id="caption-onibus" data-i18n="s4_bus_cap">Principais linhas de ônibus que atendem o IFSP Campus Guarulhos (Av. Salgado Filho / Av. Benjamin Harris Hunnicutt)</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="s4_bus_th1">Linha</th>
+              <th scope="col" data-i18n="s4_bus_th2">Tipo</th>
+              <th scope="col" data-i18n="s4_bus_th3">Trajeto / Conexão</th>
+              <th scope="col" data-i18n="s4_bus_th4">Indicação de uso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">210</th>
+              <td>Municipal (Guarulhos)</td>
+              <td>Vila Rio / Jardim Angélica (via Av. Paulo Faccini)</td>
+              <td>Liga a região central e Av. Paulo Faccini diretamente à entrada do campus.</td>
+            </tr>
+            <tr>
+              <th scope="row">250 / 263 / 274</th>
+              <td>Municipal (Guarulhos)</td>
+              <td>Cocaia, Padre Celestino e Vila Rio</td>
+              <td>Circulação rápida entre bairros vizinhos e o corredor da Av. Salgado Filho.</td>
+            </tr>
+            <tr>
+              <th scope="row">356A / 356B / 361</th>
+              <td>Municipal (Guarulhos)</td>
+              <td>Terminal Rodoviário Urbano e Terminal Vila Galvão</td>
+              <td>Integração com terminais municipais da cidade.</td>
+            </tr>
+            <tr>
+              <th scope="row">435 / 711 / N722</th>
+              <td>Municipal (Guarulhos)</td>
+              <td>Jardim Fortaleza, Rua Dourado e atendimento noturno (N722)</td>
+              <td>Alternativas para horários variados, incluindo retorno noturno pela Av. Hunnicutt.</td>
+            </tr>
+            <tr>
+              <th scope="row">443 (EMTU)</th>
+              <td>Metropolitana</td>
+              <td>Cocaia ↔ Metrô Penha (Linha 3-Vermelha)</td>
+              <td>Conexão direta com o Metrô de São Paulo (zona leste / centro).</td>
+            </tr>
+            <tr>
+              <th scope="row">555 (EMTU)</th>
+              <td>Metropolitana</td>
+              <td>Guarulhos ↔ Metrô Armênia (Linha 1-Azul)</td>
+              <td>Acesso à Linha 1-Azul (acesso aos terminais rodoviários Tietê e Jabaquara).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ri-alerta">
+        <span class="ri-alerta-icone" aria-hidden="true">
+          <svg class="ri-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="M15 8h2" /><path d="M15 12h2" /><path d="M7 16h10" />
+          </svg>
+        </span>
+        <div>
+          <strong data-i18n="s4_bus_note_lbl">Detalhe importante para o passe de ônibus escolar:</strong> <span data-i18n="s4_bus_note_txt">Traga um documento oficial do seu país que contenha o nome da mãe e do pai. Passaportes normalmente não incluem filiação, e essa informação é exigida para emissão de passes escolares e carteiras de estudante no Brasil. Use aplicativos como Google Maps ou Moovit para conferir horários em tempo real.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. JORNADA DOCUMENTAL PROGRESSIVA (Checklist + Documentos)
+         Cada etapa concluída libera o próximo documento e tutorial.
+         Funciona 100% no navegador (sem servidor e sem cookies).
+    ========================================================= -->
+    <section class="ri-card-full ri-prose" id="documentos" aria-labelledby="titulo-documentos">
+      <h2 id="titulo-documentos">
+        <svg class="ri-svg ri-svg--titulo" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+        </svg>
+        <span data-i18n="s5_title">5. Jornada Documental Passo a Passo (Checklist Integrado)</span>
+      </h2>
+      <p data-i18n="s5_intro">
+        Marque cada etapa concluída para liberar o próximo documento e seu link oficial de solicitação. Todo o controle funciona apenas nesta aba do navegador (sem servidor e sem cookies).
+      </p>
+
+      <div id="checklist-chegada">
+        <div class="ri-checklist-progresso">
+          <div>
+            <strong id="checklist-status">0 de 6 etapas concluídas</strong>
+          </div>
+          <progress id="checklist-progress" value="0" max="6" aria-label="Progresso da jornada documental"></progress>
+          <div class="ri-checklist-controles">
+            <button type="button" class="ri-reset-btn" id="checklist-unlock-all" aria-pressed="false">Visualizar todas as etapas</button>
+            <button type="button" class="ri-reset-btn" id="checklist-reset" data-i18n="s5_reset">Reiniciar passos</button>
+          </div>
+        </div>
+
+        <!-- Região ao vivo para anunciar desbloqueios a leitores de tela -->
+        <p id="checklist-live" class="visually-hidden" aria-live="polite"></p>
+
+        <div class="ri-jornada-passos">
+          <!-- Passo 1 -->
+          <article class="ri-step-card" data-step="1">
+            <div class="ri-step-topo">
+              <label class="ri-check-label" for="step-1-chk">
+                <input type="checkbox" id="step-1-chk">
+                <strong data-i18n="s5_step1_lbl">Passo 1 — Visto Temporário IV (VITEM-IV) e Documentos de Origem</strong>
+              </label>
+              <span class="ri-step-badge">Liberado</span>
+            </div>
+            <p class="ri-step-aviso-bloqueio" hidden data-i18n="s5_step1_lock">Etapa inicial.</p>
+            <div class="ri-step-conteudo">
+              <p data-i18n="s5_step1_p">
+                Antes de embarcar, solicite o visto VITEM-IV no Consulado do Brasil com passaporte válido, certidão de nascimento (com filiação — nome de mãe e pai), antecedentes criminais, carta de aceite do MRE, termo de responsabilidade financeira e vacinação contra Febre Amarela (mínimo 10 dias antes da viagem).
+              </p>
+              <p class="ri-links">
+                <a class="ri-button" href="https://portalconsular.itamaraty.gov.br/" target="_blank" rel="noopener" data-i18n="s5_step1_b1">Portal Consular Itamaraty</a>
+                <a class="ri-button" href="https://econsular.itamaraty.gov.br/" target="_blank" rel="noopener" data-i18n="s5_step1_b2">Agendamento e-Consular</a>
+              </p>
+            </div>
+          </article>
+
+          <!-- Passo 2 -->
+          <article class="ri-step-card is-locked" data-step="2">
+            <div class="ri-step-topo">
+              <label class="ri-check-label" for="step-2-chk">
+                <input type="checkbox" id="step-2-chk" disabled>
+                <strong data-i18n="s5_step2_lbl">Passo 2 — CPF (Cadastro de Pessoa Física)</strong>
+              </label>
+              <span class="ri-step-badge">Bloqueado</span>
+            </div>
+            <p class="ri-step-aviso-bloqueio" data-i18n="s5_step2_lock">Bloqueado — conclua o Passo 1 para liberar links e orientações do CPF.</p>
+            <div class="ri-step-conteudo" hidden inert>
+              <p data-i18n="s5_step2_p">
+                Indispensável para matrícula no IFSP, abertura de conta bancária, compra de chip de celular e contrato de aluguel. Pode ser solicitado ainda no exterior pelo Consulado ou pela Receita Federal ao chegar ao Brasil.
+              </p>
+              <p class="ri-links">
+                <a class="ri-button" href="https://www.gov.br/pt-br/servicos/inscrever-no-cpf" target="_blank" rel="noopener" data-i18n="s5_step2_b1">Inscrever no CPF (Gov.br)</a>
+                <a class="ri-button" href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-cpf" target="_blank" rel="noopener" data-i18n="s5_step2_b2">Orientações Receita Federal</a>
+              </p>
+            </div>
+          </article>
+
+          <!-- Passo 3 -->
+          <article class="ri-step-card is-locked" data-step="3">
+            <div class="ri-step-topo">
+              <label class="ri-check-label" for="step-3-chk">
+                <input type="checkbox" id="step-3-chk" disabled>
+                <strong data-i18n="s5_step3_lbl">Passo 3 — Registro na Polícia Federal (CRNM / RNE)</strong>
+              </label>
+              <span class="ri-step-badge">Bloqueado</span>
+            </div>
+            <p class="ri-step-aviso-bloqueio" data-i18n="s5_step3_lock">Bloqueado — conclua o Passo 2 para liberar orientações da Polícia Federal.</p>
+            <div class="ri-step-conteudo" hidden inert>
+              <p data-i18n="s5_step3_p">
+                Registro migratório obrigatório após a chegada (o Manual PEC-G destaca o prazo de 30 dias; confira sempre o carimbo de entrada). Preencha o formulário, gere a guia oficial e agende presencialmente. Antes de pagar taxas externas, confirme com a CRI do IFSP para evitar gastos desnecessários como o caso de quase R$ 400 relatado pelo Vanesio.
+              </p>
+              <p class="ri-links">
+                <a class="ri-button" href="https://www.gov.br/pf/pt-br/assuntos/imigracao" target="_blank" rel="noopener" data-i18n="s5_step3_b1">Polícia Federal — Imigração (Gov.br)</a>
+              </p>
+            </div>
+          </article>
+
+          <!-- Passo 4 -->
+          <article class="ri-step-card is-locked" data-step="4">
+            <div class="ri-step-topo">
+              <label class="ri-check-label" for="step-4-chk">
+                <input type="checkbox" id="step-4-chk" disabled>
+                <strong data-i18n="s5_step4_lbl">Passo 4 — Traduções Juramentadas (JUCESP) e Matrícula no IFSP</strong>
+              </label>
+              <span class="ri-step-badge">Bloqueado</span>
+            </div>
+            <p class="ri-step-aviso-bloqueio" data-i18n="s5_step4_lock">Bloqueado — conclua o Passo 3 para liberar tradução juramentada e matrícula.</p>
+            <div class="ri-step-conteudo" hidden inert>
+              <p data-i18n="s5_step4_p">
+                Documentos escolares emitidos em outro idioma precisam de tradução por Tradutor Público matriculado na Junta Comercial do Estado de São Paulo (JUCESP — valores tabelados pelo estado). Apresente passaporte + visto, carta de aceite do MRE e termo financeiro na CRI do IFSP Campus Guarulhos.
+              </p>
+              <p class="ri-links">
+                <a class="ri-button" href="https://www.institucional.jucesp.sp.gov.br/" target="_blank" rel="noopener" data-i18n="s5_step4_b1">JUCESP (Tradutores Públicos SP)</a>
+                <a class="ri-button" href="https://gru.ifsp.edu.br/" target="_blank" rel="noopener" data-i18n="s5_step4_b2">Portal IFSP Guarulhos</a>
+              </p>
+            </div>
+          </article>
+
+          <!-- Passo 5 -->
+          <article class="ri-step-card is-locked" data-step="5">
+            <div class="ri-step-topo">
+              <label class="ri-check-label" for="step-5-chk">
+                <input type="checkbox" id="step-5-chk" disabled>
+                <strong data-i18n="s5_step5_lbl">Passo 5 — Cartões de Transporte Escolar (Guarupass, TOP/EMTU e SPTrans)</strong>
+              </label>
+              <span class="ri-step-badge">Bloqueado</span>
+            </div>
+            <p class="ri-step-aviso-bloqueio" data-i18n="s5_step5_lock">Bloqueado — conclua o Passo 4 para liberar tutoriais dos cartões de estudante.</p>
+            <div class="ri-step-conteudo" hidden inert>
+              <p data-i18n="s5_step5_p">
+                Com a matrícula ativa no IFSP, solicite o cartão estudantil de acordo com seu trajeto: Guarupass para ônibus municipais de Guarulhos, EMTU / Cartão TOP para linhas intermunicipais, CPTM e Metrô, e SPTrans para ônibus da capital.
+              </p>
+              <p class="ri-links">
+                <a class="ri-button" href="https://www.guarupass.com.br/" target="_blank" rel="noopener" data-i18n="s5_step5_b1">Guarupass Escolar</a>
+                <a class="ri-button" href="https://www.emtu.sp.gov.br/passe/" target="_blank" rel="noopener" data-i18n="s5_step5_b2">Passe Escolar EMTU / TOP</a>
+                <a class="ri-button" href="https://estudante.sptrans.com.br/" target="_blank" rel="noopener" data-i18n="s5_step5_b3">Bilhete Estudante SPTrans</a>
+              </p>
+            </div>
+          </article>
+
+          <!-- Passo 6 -->
+          <article class="ri-step-card is-locked" data-step="6">
+            <div class="ri-step-topo">
+              <label class="ri-check-label" for="step-6-chk">
+                <input type="checkbox" id="step-6-chk" disabled>
+                <strong data-i18n="s5_step6_lbl">Passo 6 — Integração Acadêmica e Sistemas do IFSP</strong>
+              </label>
+              <span class="ri-step-badge">Bloqueado</span>
+            </div>
+            <p class="ri-step-aviso-bloqueio" data-i18n="s5_step6_lock">Bloqueado — conclua o Passo 5 para liberar os links diretos aos sistemas do campus.</p>
+            <div class="ri-step-conteudo" hidden inert>
+              <p data-i18n="s5_step6_p">
+                Acesse o SUAP, Moodle, Wi-Fi eduroam e a Biblioteca / Pergamum (incluindo livros digitais Pearson pelo SUAP). Lembre-se de manter seu endereço atualizado no IFSP e informar a Polícia Federal em até 30 dias se mudar de moradia.
+              </p>
+              <p class="ri-links">
+                <a class="ri-button" href="https://suap.ifsp.edu.br/accounts/login/" target="_blank" rel="noopener" data-i18n="s5_step6_b1">Abrir SUAP</a>
+                <a class="ri-button" href="https://moodle.gru.ifsp.edu.br/login/index.php" target="_blank" rel="noopener" data-i18n="s5_step6_b2">Abrir Moodle GRU</a>
+                <a class="ri-button" href="https://manuais.ifsp.edu.br/books/sistemas-utilizados-em-gru/page/acesso-%C3%A0-rede-sem-fio---eduroam" target="_blank" rel="noopener" data-i18n="s5_step6_b3">Manual Wi-Fi eduroam</a>
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. PERGUNTAS FREQUENTES, DIRETRIZES & CONTATOS
+    ========================================================= -->
+    <section class="ri-card-full ri-prose" id="faq-contatos" aria-labelledby="titulo-faq">
+      <div class="accordion" id="faq-accordion">
+        <div class="accordion-header-row">
+          <h2 id="titulo-faq" class="ri-grid--sem-margem">
+            <svg class="ri-svg ri-svg--titulo" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span data-i18n="s6_title">6. Perguntas Frequentes, Regras e Canais de Apoio</span>
+          </h2>
+          <button
+            type="button"
+            class="accordion-toggle-all"
+            commandfor="faq-accordion"
+            command="--toggle-all"
+            aria-expanded="false"
+          >
+            <span class="expand" data-i18n="faq_expand">Expandir tudo</span>
+            <span class="collapse" data-i18n="faq_collapse">Recolher tudo</span>
+          </button>
+        </div>
+
+        <details>
+          <summary data-i18n="faq_q1">Preciso pagar mensalidade no IFSP ou pagar qualquer taxa que me peçam para documentos?</summary>
+          <div class="accordion-body">
+            <p data-i18n="faq_a1">A vaga no PEC-G em instituição pública federal como o IFSP é totalmente gratuita, sem cobrança de taxas escolares. Já na emissão de documentos externos (como taxas da Polícia Federal ou traduções juramentadas tabeladas pela JUCESP), confirme sempre antes com a Coordenadoria de Ações Internacionais do IFSP para não pagar por documentos desnecessários — como ocorreu com o Vanesio ao gastar quase R$ 400 sem necessidade.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary data-i18n="faq_q2">Posso trabalhar ou receber bolsa de pesquisa, extensão ou estágio?</summary>
+          <div class="accordion-body">
+            <p data-i18n="faq_a2">O regulamento do PEC-G proíbe vínculo empregatício ou trabalho assalariado. Entretanto, é permitida a participação em estágio curricular e em projetos de pesquisa, extensão e monitoria com recebimento de bolsa acadêmica, respeitada a legislação de residente temporário.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary data-i18n="faq_q3">Mudei de quarto ou república em Guarulhos. Preciso avisar alguém?</summary>
+          <div class="accordion-body">
+            <p data-i18n="faq_a3">Sim. Pelo regulamento do PEC-G, você deve manter seu endereço, telefone e e-mail sempre atualizados junto ao IFSP e comunicar qualquer mudança de endereço à Polícia Federal em até 30 dias após a mudança.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary data-i18n="faq_q4">Como funciona o atendimento de saúde e o aprendizado de português?</summary>
+          <div class="accordion-body">
+            <p data-i18n="faq_a4">Estudantes do PEC-G têm direito gratuito ao atendimento médico, odontológico e farmacêutico pelo Sistema Único de Saúde (SUS). Para apoio linguístico e integração intercultural, o IFSP conta com a Política Linguística (Portaria nº 6.050/IFSP) e com os Centros de Línguas — CeLin (Portaria nº 6.051/IFSP), além da plataforma gratuita Aprenda + do MEC.</p>
+          </div>
+        </details>
+      </div>
+
+      <h3 class="ri-subtitulo-secao" data-i18n="refs_heading">Documentação Oficial do IFSP e PEC-G e Contatos Úteis</h3>
+      <div class="ri-docs ri-docs--espacado">
+        <div class="ri-doc-item">
+          <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" />
+          </svg>
+          <a href="https://www.ifsp.edu.br/index.php/ultimas-noticias/6140-ifsp-atualiza-politicas-de-internacionalizacao-e-linguistica-e-regulamenta-celins" target="_blank" rel="noopener">Política de Internacionalização (Port. 6.049/IFSP)</a>
+        </div>
+        <div class="ri-doc-item">
+          <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" />
+          </svg>
+          <a href="https://www.ifsp.edu.br/images/2026/09-setembro/SET_PORT_6050_Institui_Politica_Linguistica_de_Ensino_Pesquisa_e_Extenso.pdf" target="_blank" rel="noopener">Política Linguística (Port. 6.050/IFSP)</a>
+        </div>
+        <div class="ri-doc-item">
+          <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" />
+          </svg>
+          <a href="https://www.ifsp.edu.br/images/2026/09-setembro/SET_PORT_6051_Aprova_Atualizao_do_Regulamento_do_Centro_de_Lnguas_CeLin.pdf" target="_blank" rel="noopener">Regulamento CeLin (Port. 6.051/IFSP)</a>
+        </div>
+        <div class="ri-doc-item">
+          <svg class="ri-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <a href="../Manual%20PEC-G%20Itamaraty.pdf" target="_blank" rel="noopener">Manual PEC-G (MRE / Itamaraty — PDF)</a>
+        </div>
+      </div>
+
+      <div class="ri-grid ri-grid--sem-margem">
+        <div class="ri-card contato">
+          <div class="icon" aria-hidden="true">
+            <svg class="ri-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18" /><path d="M5 21V7l7-4 7 4v14" /><path d="M9 21v-4h6v4" />
+            </svg>
+          </div>
+          <h3 data-i18n="contact_ifsp_title">Coordenadoria de Ações Internacionais — IFSP Guarulhos</h3>
+          <div class="contato-item">
+            <strong aria-hidden="true">
+              <svg class="ri-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" />
+              </svg>
+            </strong>
+            <a href="mailto:acoesinternacionais@ifsp.edu.br">acoesinternacionais@ifsp.edu.br</a>
+          </div>
+          <div class="contato-item">
+            <strong aria-hidden="true">
+              <svg class="ri-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </strong>
+            <span>(13) 99718-8798</span>
+          </div>
+          <div class="contato-item">
+            <strong aria-hidden="true">
+              <svg class="ri-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
+              </svg>
+            </strong>
+            <span>Av. Salgado Filho, 3501 — Vila Rio de Janeiro, Guarulhos - SP</span>
+          </div>
+        </div>
+
+        <div class="ri-card">
+          <div class="icon" aria-hidden="true">
+            <svg class="ri-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+          </div>
+          <h3 data-i18n="contact_nat_title">Canais Oficiais do IFSP e PEC-G Nacional</h3>
+          <ul>
+            <li><strong>ARINTER / IFSP Internacional:</strong> <a href="https://www.ifsp.edu.br/index.php/internacional" target="_blank" rel="noopener">ifsp.edu.br/internacional</a></li>
+            <li><strong>DCE / Ministério das Relações Exteriores:</strong> dce@itamaraty.gov.br</li>
+            <li><strong>Polícia Federal (Migração SP):</strong> migracao.sp@pf.gov.br</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ri-container ri-container--footer">
+    <div class="ri-footer">
+      <p>Coordenadoria de Ações Internacionais — IFSP Campus Guarulhos</p>
+      <p><a class="ri-footer-email" href="mailto:acoesinternacionais@ifsp.edu.br">acoesinternacionais@ifsp.edu.br</a> &nbsp;|&nbsp; (13) 99718-8798</p>
+      <p class="ri-footer-copy">© 2026 — IFSP Campus Guarulhos · <a class="ri-footer-email" href="../index.html" data-i18n="footer_back">Voltar à página principal</a></p>
+    </div>
+  </footer>
+</body>
+</html>
