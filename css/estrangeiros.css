@@ -478,6 +478,7 @@ body {
 .ri-pecg-destaque {
   border: 2px solid #b8d4ec;
   background: linear-gradient(180deg, #ffffff 0%, #f4f8fc 100%);
+  margin-top: 20px;
 }
 
 .ri-badge-row {
