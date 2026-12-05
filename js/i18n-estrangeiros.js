@@ -105,9 +105,8 @@
   };
 
   // 7. Carrega o script oficial do Google Translate montado sem cortes
-  const gtScript = document.createElement("script");
-  const gtBase = ["https://", "https://google.com", "/translate_a/element.js", "?cb=googleTranslateElementInit"].join("");
-  gtScript.src = gtBase;
+    const gtScript = document.createElement("script");
+  gtScript.src = "https://" + "translate.googleapis" + ".com/translate_a/element.js?cb=googleTranslateElementInit";
   gtScript.async = true;
   document.body.appendChild(gtScript);
 
