@@ -1,0 +1,49 @@
+<!-- Parcerias (dados em _data/parcerias.yml) -->
+<div class="ri-card-full" id="parcerias">
+  <h3>Parcerias Internacionais</h3>
+  <p>O IFSP mantém acordos e parcerias com instituições de ensino e pesquisa no exterior.</p>
+  <div class="ri-parcerias ri-parcerias--topo">
+
+    {% for p in site.data.parcerias %}
+    <span class="ri-parceria-item">
+
+      {% if p.pais %}
+      <img class="ri-bandeira"
+           src="img/bandeiras/{{ p.pais }}.png"
+           width="20"
+           alt="{{ p.pais }}">
+      {% else %}      
+      {{ p.icone }}
+      {% endif %}
+      {{ p.nome }}
+    </span>
+    {% endfor %}
+
+  </div>
+  <p class="ri-parcerias-nota">
+    <strong>Memorando de Entendimento</strong> com Pascual Bravo, viabilizado pelo Prof. Dr. Wilson Carlos da Silva Junior.
+  </p>
+
+  <p class="ri-links">
+    <a class="ri-button" href="documentos/parcerias.html">
+      Conheça as parcerias
+    </a>
+
+    <a
+      class="ri-button"
+      href="https://www.ifsp.edu.br/index.php/component/content/article/167-arinter/arinter-destaques/3085-acordos-e-parcerias"
+      target="_blank"
+      rel="noopener noreferrer">
+      Lista oficial de acordos do IFSP
+    </a>
+
+    <a
+      class="ri-button"
+      href="https://www.ifsp.edu.br/index.php/internacional"
+      target="_blank"
+      rel="noopener noreferrer">
+      Internacionalização no IFSP
+    </a>
+  </p>
+  
+</div>
