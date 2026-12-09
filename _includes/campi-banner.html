@@ -1,3 +1,55 @@
+<style>
+  /* Bloco do logo: mesmo tamanho do círculo original (225 px) */
+  .ifsp-logo-bloco {
+    position: relative;
+    width: 225px;
+    height: 225px;
+    margin: 0 auto;
+  }
+
+  /* Botões EN / ES posicionados logo abaixo da imagem do logo */
+  .ifsp-idiomas {
+    position: absolute;
+    top: 172px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 7;
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ifsp-idiomas a {
+    display: inline-block;
+    padding: 1px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    color: #1a4b8c;
+    border: 1px solid #1a4b8c;
+    border-radius: 4px;
+    background: #ffffff;
+  }
+
+  .ifsp-idiomas a:hover,
+  .ifsp-idiomas a:focus {
+    background: #1a4b8c;
+    color: #ffffff;
+  }
+
+  /* EN: 1,2 cm para a esquerda e 0,6 cm para baixo */
+  .ifsp-idiomas a:first-child {
+    transform: translate(-.12cm, 0.6cm);
+  }
+
+  /* ES: 1,2 cm para a direita e 0,6 cm para baixo */
+  .ifsp-idiomas a:last-child {
+    transform: translate(.12cm, 0.6cm);
+  }
+</style>
+
 <!-- =========================================================
      CONTAINER VISUAL DOS CAMPI
 ========================================================= -->
@@ -18,21 +70,28 @@
       </span>
     </div>
   </div>
-  <!-- =============================================
-       LOGO CENTRAL
+   <!-- =============================================
+       LOGO CENTRAL + BOTÕES DE IDIOMA
   ============================================== -->
-  <a
-    class="ifsp-logo-central"
-    href="https://www.ifsp.edu.br/index.php/component/content/article/167-arinter/arinter-destaques/3294-english-version-version-en-espanhol"
-    target="_blank"
-    rel="noopener"
-    alt="Instituto Federal de São Paulo"
-  >
-    <img
-      src="img/LogoIF.png"
-      alt="Instituto Federal de São Paulo"
+  <div class="ifsp-logo-bloco">
+    <a
+      class="ifsp-logo-central"
+      href="https://www.ifsp.edu.br/index.php/component/content/article/167-arinter/arinter-destaques/3294-english-version-version-en-espanhol"
+      target="_blank"
+      rel="noopener"
+      title="Dados do IFSP em inglês e espanhol"
+      aria-label="Dados do IFSP em inglês e espanhol"
     >
-  </a>
+      <img
+        src="img/LogoIF.png"
+        alt="Instituto Federal de São Paulo"
+      >
+    </a>
+    <nav class="ifsp-idiomas" aria-label="Idioma do conteúdo institucional">
+      <a href="https://www.ifsp.edu.br/index.php/component/content/article/167-arinter/arinter-destaques/3294-english-version-version-en-espanhol" lang="en" hreflang="en" title="English version" target="_blank" rel="noopener">EN</a>
+      <a href="https://www.ifsp.edu.br/index.php/component/content/article/167-arinter/arinter-destaques/3294-english-version-version-en-espanhol" lang="es" hreflang="es" title="Versión en español" target="_blank" rel="noopener">ES</a>
+    </nav>
+  </div>
   <!-- =============================================
        OUTROS CAMPI - DIREITA 
 =============================================-->
